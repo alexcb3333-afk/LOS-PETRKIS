@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="description" content="Una ruta de 16 días por Brasil, Moldavia, Turquía y Nepal. Cuatro destinos, una experiencia para recordar.">
+  <title>Los Moggers — Cuatro destinos, una gran historia</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #143b3c;
+      --ink-soft: #486566;
+      --teal: #15777a;
+      --teal-deep: #0c5559;
+      --aqua: #cdebe4;
+      --mint: #e8f4ee;
+      --paper: #f7f8f2;
+      --white: #fffefa;
+      --coral: #f08270;
+      --sun: #f5ce61;
+      --line: rgba(20, 59, 60, .15);
+      --shadow: 0 24px 70px rgba(12, 72, 74, .13);
+      --radius: 28px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Aptos", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+    .skip-link {
+      position: fixed; z-index: 20; top: 12px; left: 12px; padding: 10px 16px;
+      color: white; background: var(--teal-deep); border-radius: 999px;
+      transform: translateY(-160%); transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px;
+      color: var(--teal); font-size: .73rem; font-weight: 800; letter-spacing: .16em;
+      line-height: 1.3; text-transform: uppercase;
+    }
+    .eyebrow::before { width: 25px; height: 2px; content: ""; background: var(--coral); }
+    .section-title {
+      max-width: 780px; margin: 0; font-family: var(--serif); font-size: clamp(2.6rem, 5.3vw, 4.8rem);
+      font-weight: 500; letter-spacing: -.055em; line-height: .99;
+    }
+    .section-title em { color: var(--teal); font-weight: 400; }
+    .section-lead { max-width: 610px; margin: 20px 0 0; color: var(--ink-soft); font-size: 1.05rem; }
+    .button {
+      display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 12px;
+      padding: 0 21px; border: 1px solid transparent; border-radius: 999px;
+      background: var(--teal); color: white; cursor: pointer; font-size: .92rem; font-weight: 750;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--teal-deep); box-shadow: 0 10px 24px rgba(12,85,89,.18); }
+    .button--light { color: var(--teal-deep); background: var(--white); border-color: var(--line); }
+    .button--light:hover { color: white; }
+    .button svg { width: 16px; height: 16px; flex: none; }
+
+    /* Header */
+    .site-header {
+      position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgba(20,59,60,.08);
+      background: rgba(247,248,242,.92); backdrop-filter: blur(16px);
+    }
+    .header-inner { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: none; }
+    .brand-mark {
+      display: grid; width: 42px; height: 42px; place-items: center; border-radius: 15px;
+      color: white; background: var(--teal); transform: rotate(-5deg);
+    }
+    .brand-mark svg { width: 24px; height: 24px; transform: rotate(5deg); }
+    .brand-name { display: block; font-size: .92rem; font-weight: 900; letter-spacing: .055em; line-height: 1.05; }
+    .brand-line { display: block; margin-top: 4px; color: var(--ink-soft); font-size: .67rem; letter-spacing: .04em; }
+    .site-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .site-nav a { color: var(--ink-soft); font-size: .87rem; font-weight: 650; transition: color .18s ease; }
+    .site-nav a:hover { color: var(--teal); }
+    .site-nav .nav-cta { padding: 11px 17px; color: white; background: var(--teal); border-radius: 999px; }
+    .site-nav .nav-cta:hover { color: white; background: var(--teal-deep); }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line);
+      border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer;
+    }
+    .menu-toggle svg { width: 20px; height: 20px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: clamp(52px, 8vw, 102px) 0 50px; }
+    .hero::before {
+      position: absolute; top: 4%; right: -120px; width: 360px; height: 360px; content: "";
+      border: 1px dashed rgba(21,119,122,.24); border-radius: 50%; pointer-events: none;
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: clamp(42px, 7vw, 100px); }
+    .hero-copy { position: relative; z-index: 1; padding: 20px 0; }
+    .hero .eyebrow { margin-bottom: 24px; }
+    .hero-title {
+      max-width: 700px; margin: 0; font-family: var(--serif); font-size: clamp(3.55rem, 7.1vw, 6.7rem);
+      font-weight: 500; letter-spacing: -.075em; line-height: .91;
+    }
+    .hero-title span { display: block; }
+    .hero-title em { color: var(--teal); font-weight: 400; }
+    .hero-copy > p:not(.eyebrow) { max-width: 540px; margin: 27px 0 0; color: var(--ink-soft); font-size: clamp(1rem, 1.25vw, 1.14rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-signature { display: flex; align-items: center; gap: 11px; margin-top: 28px; color: var(--ink-soft); font-size: .8rem; }
+    .hero-signature svg { width: 44px; height: 20px; color: var(--teal); }
+    .hero-visual { position: relative; min-height: 575px; }
+    .hero-photo {
+      position: absolute; inset: 0 30px 20px 24px; overflow: hidden;
+      border: 8px solid rgba(255,254,250,.85); border-radius: 48% 48% 26px 26px / 34% 34% 26px 26px;
+      background: var(--aqua); box-shadow: var(--shadow);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% center; }
+    .hero-photo::after { position: absolute; inset: 45% 0 0; content: ""; background: linear-gradient(transparent, rgba(10,54,55,.38)); }
+    .hero-stamp {
+      position: absolute; top: 14%; right: 0; display: grid; width: 116px; height: 116px; place-content: center;
+      border: 1px solid rgba(255,255,255,.8); border-radius: 50%; color: var(--teal-deep); background: var(--sun);
+      text-align: center; transform: rotate(9deg); box-shadow: 0 14px 30px rgba(20,59,60,.12);
+    }
+    .hero-stamp strong { font-family: var(--serif); font-size: 2.15rem; font-weight: 500; line-height: .95; }
+    .hero-stamp span { margin-top: 6px; font-size: .64rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .photo-caption {
+      position: absolute; right: 14px; bottom: 0; display: flex; max-width: 330px; align-items: center; gap: 12px;
+      padding: 16px 19px; border: 1px solid rgba(255,255,255,.7); border-radius: 18px;
+      background: rgba(255,254,250,.94); box-shadow: 0 16px 38px rgba(20,59,60,.15);
+    }
+    .caption-icon { display: grid; width: 39px; height: 39px; flex: none; place-items: center; border-radius: 13px; color: var(--teal); background: var(--mint); }
+    .caption-icon svg { width: 20px; height: 20px; }
+    .photo-caption strong { display: block; font-size: .84rem; line-height: 1.25; }
+    .photo-caption small { display: block; margin-top: 3px; color: var(--ink-soft); font-size: .72rem; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 0; margin-top: 48px; border-top: 1px solid var(--line); }
+    .hero-fact { min-width: 120px; padding: 17px 26px 0 0; }
+    .hero-fact + .hero-fact { padding-left: 26px; border-left: 1px solid var(--line); }
+    .hero-fact strong { display: block; font-family: var(--serif); font-size: 1.7rem; font-weight: 500; letter-spacing: -.04em; line-height: 1.15; }
+    .hero-fact span { display: block; margin-top: 2px; color: var(--ink-soft); font-size: .75rem; }
+
+    /* Route summary */
+    .route-section { padding: clamp(78px, 10vw, 132px) 0; background: var(--white); }
+    .section-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 42px; }
+    .heading-aside { max-width: 300px; margin: 0 0 5px; color: var(--ink-soft); font-size: .9rem; }
+    .destination-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+    .destination-card {
+      position: relative; min-height: 398px; overflow: hidden; isolation: isolate; border-radius: 22px;
+      color: white; background: var(--teal-deep); box-shadow: 0 16px 40px rgba(12,72,74,.1);
+    }
+    .destination-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .destination-card:hover img { transform: scale(1.05); }
+    .destination-card::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(180deg, rgba(9,53,55,.06) 8%, rgba(9,53,55,.1) 34%, rgba(9,53,55,.86) 100%); }
+    .destination-top { position: absolute; top: 16px; left: 16px; display: inline-flex; gap: 7px; align-items: center; padding: 8px 11px; border: 1px solid rgba(255,255,255,.38); border-radius: 999px; background: rgba(11,65,66,.28); backdrop-filter: blur(8px); font-size: .68rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .destination-top i { width: 6px; height: 6px; border-radius: 50%; background: var(--sun); }
+    .destination-body { position: absolute; right: 20px; bottom: 20px; left: 20px; }
+    .destination-body small { display: block; margin-bottom: 5px; color: rgba(255,255,255,.8); font-size: .73rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .destination-body h3 { margin: 0; font-family: var(--serif); font-size: 2rem; font-weight: 500; letter-spacing: -.04em; line-height: 1.06; }
+    .destination-body p { min-height: 48px; margin: 9px 0 14px; color: rgba(255,255,255,.86); font-size: .82rem; line-height: 1.45; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: white; font-size: .78rem; font-weight: 800; }
+    .text-link svg { width: 15px; height: 15px; transition: transform .18s ease; }
+    .text-link:hover svg { transform: translateX(4px); }
+    .route-note { display: flex; align-items: center; justify-content: center; gap: 13px; margin-top: 34px; color: var(--ink-soft); font-size: .84rem; text-align: center; }
+    .route-note svg { width: 34px; height: 21px; flex: none; color: var(--teal); }
+
+    /* Story */
+    .story-section { padding: clamp(76px, 10vw, 126px) 0; }
+    .story-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(42px, 8vw, 112px); }
+    .quote-card {
+      position: relative; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+      padding: clamp(30px, 5vw, 58px); border-radius: 24px; color: white; background: var(--teal-deep);
+    }
+    .quote-card::before, .quote-card::after { position: absolute; content: ""; border: 1px dashed rgba(255,255,255,.3); border-radius: 50%; pointer-events: none; }
+    .quote-card::before { top: -110px; right: -95px; width: 330px; height: 330px; }
+    .quote-card::after { top: -76px; right: -61px; width: 260px; height: 260px; }
+    .quote-mark { color: var(--sun); font-family: var(--serif); font-size: 6rem; line-height: .7; }
+    .quote-card blockquote { position: relative; z-index: 1; max-width: 430px; margin: 22px 0; font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 3.45rem); letter-spacing: -.05em; line-height: 1.08; }
+    .quote-card blockquote em { color: var(--aqua); font-weight: 400; }
+    .quote-footer { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.78); font-size: .75rem; }
+    .quote-footer svg { width: 42px; height: 22px; color: var(--sun); }
+    .story-copy .section-title { font-size: clamp(2.55rem, 4.4vw, 4.3rem); }
+    .story-copy p { margin: 19px 0 0; color: var(--ink-soft); }
+    .story-points { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .story-points li { display: flex; align-items: flex-start; gap: 10px; font-size: .84rem; font-weight: 650; }
+    .check { display: grid; width: 22px; height: 22px; flex: none; place-items: center; margin-top: 1px; border-radius: 50%; color: var(--teal-deep); background: var(--aqua); }
+    .check svg { width: 13px; height: 13px; }
+
+    /* Destination detail tabs */
+    .details-section { padding: clamp(76px, 9vw, 116px) 0; background: var(--mint); }
+    .details-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 36px; }
+    .route-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border: 1px solid rgba(20,59,60,.1); border-radius: 999px; background: rgba(255,254,250,.7); }
+    .route-tab { min-height: 42px; padding: 0 15px; border: 0; border-radius: 999px; color: var(--ink-soft); background: transparent; cursor: pointer; font-size: .8rem; font-weight: 750; transition: color .18s ease, background .18s ease; }
+    .route-tab[aria-selected="true"] { color: white; background: var(--teal); }
+    .route-panel {
+      display: grid; min-height: 430px; grid-template-columns: 1.08fr .92fr; overflow: hidden;
+      border: 1px solid rgba(20,59,60,.09); border-radius: 26px; background: var(--white); box-shadow: 0 16px 48px rgba(12,72,74,.08);
+    }
+    .route-panel[hidden] { display: none; }
+    .panel-copy { padding: clamp(30px, 5vw, 64px); align-self: center; }
+    .panel-kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--teal); font-size: .73rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .panel-kicker span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: var(--teal-deep); background: var(--sun); font-size: .7rem; letter-spacing: 0; }
+    .panel-copy h3 { margin: 15px 0 0; font-family: var(--serif); font-size: clamp(2.7rem, 4.6vw, 4.5rem); font-weight: 500; letter-spacing: -.06em; line-height: .96; }
+    .panel-copy > p { max-width: 520px; margin: 18px 0 0; color: var(--ink-soft); }
+    .panel-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+    .panel-highlights div { padding-top: 13px; border-top: 1px solid var(--line); }
+    .panel-highlights strong { display: block; margin-bottom: 5px; color: var(--teal); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+    .panel-highlights span { color: var(--ink-soft); font-size: .82rem; line-height: 1.45; }
+    .panel-image { position: relative; min-height: 430px; overflow: hidden; background: var(--aqua); }
+    .panel-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .image-caption { position: absolute; right: 20px; bottom: 20px; left: 20px; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 14px 16px; border: 1px solid rgba(255,255,255,.6); border-radius: 16px; color: white; background: rgba(12,55,57,.58); backdrop-filter: blur(10px); }
+    .image-caption strong { font-size: .83rem; }
+    .image-caption span { color: rgba(255,255,255,.82); font-size: .7rem; }
+
+    /* Price and inclusions */
+    .offer-section { padding: clamp(76px, 10vw, 126px) 0; }
+    .offer-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(34px, 7vw, 92px); align-items: start; }
+    .inclusion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; margin-top: 34px; }
+    .inclusion-item { display: flex; gap: 13px; align-items: flex-start; padding: 17px 0; border-top: 1px solid var(--line); }
+    .inclusion-icon { display: grid; width: 38px; height: 38px; flex: none; place-items: center; border-radius: 13px; color: var(--teal); background: var(--mint); }
+    .inclusion-icon svg { width: 19px; height: 19px; }
+    .inclusion-item strong { display: block; font-size: .9rem; line-height: 1.35; }
+    .inclusion-item span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: .77rem; line-height: 1.45; }
+    .price-card { position: sticky; top: 112px; overflow: hidden; padding: clamp(28px, 4vw, 44px); border-radius: 24px; color: white; background: var(--teal); }
+    .price-card::before { position: absolute; top: -100px; right: -90px; width: 270px; height: 270px; content: ""; border: 1px dashed rgba(255,255,255,.38); border-radius: 50%; }
+    .price-card::after { position: absolute; top: -64px; right: -54px; width: 200px; height: 200px; content: ""; border: 1px dashed rgba(255,255,255,.28); border-radius: 50%; }
+    .price-card > * { position: relative; z-index: 1; }
+    .price-card .eyebrow { color: var(--aqua); }
+    .price-card h3 { max-width: 360px; margin: 5px 0 24px; font-family: var(--serif); font-size: 2rem; font-weight: 500; letter-spacing: -.04em; line-height: 1.08; }
+    .price-value { display: flex; align-items: baseline; gap: 8px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.28); }
+    .price-value strong { font-family: var(--serif); font-size: clamp(3.5rem, 6vw, 5rem); font-weight: 500; letter-spacing: -.07em; line-height: .95; }
+    .price-value span { font-size: .83rem; }
+    .price-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .price-meta span { padding: 7px 10px; border: 1px solid rgba(255,255,255,.27); border-radius: 999px; color: rgba(255,255,255,.92); font-size: .7rem; }
+    .price-card .button { margin-top: 25px; color: var(--teal-deep); background: var(--sun); }
+    .price-card .button:hover { background: white; }
+    .price-note { margin: 15px 0 0; color: rgba(255,255,255,.78); font-size: .7rem; line-height: 1.45; }
+
+    /* FAQ */
+    .faq-section { padding: clamp(72px, 9vw, 112px) 0; background: var(--white); }
+    .faq-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(40px, 8vw, 106px); }
+    .faq-intro .section-title { font-size: clamp(2.7rem, 4.8vw, 4.4rem); }
+    .faq-intro p { max-width: 320px; margin: 19px 0 0; color: var(--ink-soft); }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary { position: relative; padding: 20px 44px 20px 0; cursor: pointer; font-size: .96rem; font-weight: 750; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { position: absolute; top: 50%; right: 5px; display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; color: var(--teal); background: var(--mint); content: "+"; font-size: 1.15rem; font-weight: 500; transform: translateY(-50%); transition: transform .2s ease; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { max-width: 650px; margin: -4px 42px 21px 0; color: var(--ink-soft); font-size: .86rem; }
+
+    /* Inquiry and footer */
+    .contact-section { padding: clamp(62px, 8vw, 100px) 0; background: var(--paper); }
+    .contact-card { display: grid; grid-template-columns: .88fr 1.12fr; overflow: hidden; border-radius: 28px; color: white; background: var(--teal-deep); box-shadow: var(--shadow); }
+    .contact-copy { position: relative; overflow: hidden; padding: clamp(30px, 5vw, 58px); }
+    .contact-copy::before { position: absolute; right: -110px; bottom: -180px; width: 360px; height: 360px; content: ""; border: 1px dashed rgba(255,255,255,.24); border-radius: 50%; }
+    .contact-copy .eyebrow { color: var(--aqua); }
+    .contact-copy h2 { position: relative; max-width: 410px; margin: 8px 0 0; font-family: var(--serif); font-size: clamp(2.7rem, 4.8vw, 4.2rem); font-weight: 500; letter-spacing: -.055em; line-height: .98; }
+    .contact-copy p { position: relative; max-width: 370px; margin: 18px 0 0; color: rgba(255,255,255,.78); font-size: .9rem; }
+    .contact-plane { position: relative; display: flex; align-items: center; gap: 10px; margin-top: 29px; color: var(--sun); font-size: .77rem; font-weight: 700; }
+    .contact-plane svg { width: 42px; height: 22px; }
+    .inquiry-form { display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 15px; padding: clamp(28px, 4vw, 48px); color: var(--ink); background: var(--white); }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field--wide { grid-column: 1 / -1; }
+    .field label { color: var(--ink-soft); font-size: .73rem; font-weight: 800; }
+    .field input, .field select { width: 100%; min-height: 48px; padding: 0 13px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: white; }
+    .field input::placeholder { color: #8b9b99; }
+    .form-bottom { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 3px; }
+    .form-bottom .button { border: 0; }
+    .form-hint { max-width: 240px; color: var(--ink-soft); font-size: .7rem; line-height: 1.4; }
+    .form-status { grid-column: 1 / -1; min-height: 1.3em; margin: 0; color: var(--teal-deep); font-size: .8rem; font-weight: 750; }
+    .site-footer { padding: 28px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand .brand-mark { width: 34px; height: 34px; border-radius: 12px; }
+    .footer-brand .brand-mark svg { width: 20px; height: 20px; }
+    .footer-brand .brand-name { font-size: .78rem; }
+    .footer-note { margin: 0; color: var(--ink-soft); font-size: .73rem; text-align: center; }
+    .back-top { display: inline-flex; align-items: center; gap: 7px; color: var(--teal); font-size: .75rem; font-weight: 800; }
+    .back-top svg { width: 15px; height: 15px; transform: rotate(-90deg); }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr .82fr; gap: 30px; }
+      .hero-visual { min-height: 500px; }
+      .hero-photo { inset: 0 15px 20px 0; }
+      .destination-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .destination-card { min-height: 420px; }
+      .section-heading-row { align-items: start; flex-direction: column; }
+      .heading-aside { max-width: 560px; margin: -18px 0 0; }
+      .details-head { align-items: start; flex-direction: column; }
+      .offer-layout { grid-template-columns: 1fr .82fr; gap: 35px; }
+      .price-value strong { font-size: 3.7rem; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 76px; }
+      .container { width: min(100% - 34px, 560px); }
+      .header-inner { min-height: 70px; }
+      .menu-toggle { display: grid; }
+      .header-inner > .button { display: none; }
+      .site-nav {
+        position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; flex-direction: column; align-items: stretch;
+        gap: 0; padding: 10px 17px 18px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 18px 25px rgba(20,59,60,.08);
+      }
+      .site-nav.is-open { display: flex; }
+      .site-nav a { padding: 13px 10px; }
+      .site-nav .nav-cta { margin-top: 6px; text-align: center; }
+      .hero { padding: 42px 0 30px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 23px; }
+      .hero-copy { padding: 0; }
+      .hero-title { max-width: 550px; font-size: clamp(3.5rem, 14vw, 5.2rem); }
+      .hero-copy > p:not(.eyebrow) { max-width: 500px; margin-top: 21px; }
+      .hero-visual { min-height: min(112vw, 530px); margin: 2px 6px 0; }
+      .hero-photo { inset: 0 30px 23px 10px; border-radius: 46% 46% 22px 22px / 31% 31% 22px 22px; }
+      .hero-stamp { top: 10%; right: 2px; width: 92px; height: 92px; }
+      .hero-stamp strong { font-size: 1.75rem; }
+      .hero-stamp span { font-size: .58rem; }
+      .photo-caption { right: 0; max-width: 280px; padding: 12px 14px; }
+      .hero-facts { margin-top: 31px; }
+      .hero-fact { min-width: 0; flex: 1; padding-right: 14px; }
+      .hero-fact + .hero-fact { padding-left: 14px; }
+      .hero-fact strong { font-size: 1.45rem; }
+      .hero-fact span { font-size: .68rem; }
+      .route-section, .story-section, .details-section, .offer-section, .faq-section { padding-block: 72px; }
+      .section-title { font-size: clamp(2.7rem, 11vw, 4rem); }
+      .section-lead { font-size: .95rem; }
+      .destination-grid { gap: 12px; }
+      .destination-card { min-height: 365px; border-radius: 18px; }
+      .destination-body { right: 15px; bottom: 16px; left: 15px; }
+      .destination-body h3 { font-size: 1.75rem; }
+      .destination-body p { min-height: 62px; font-size: .76rem; }
+      .destination-top { top: 12px; left: 12px; padding: 7px 9px; font-size: .59rem; }
+      .route-note { align-items: flex-start; text-align: left; }
+      .story-layout { grid-template-columns: 1fr; gap: 33px; }
+      .quote-card { min-height: 350px; }
+      .story-copy .section-title { font-size: clamp(2.7rem, 10vw, 4rem); }
+      .details-head { margin-bottom: 24px; }
+      .route-tabs { width: 100%; justify-content: flex-start; overflow-x: auto; border-radius: 18px; }
+      .route-tab { flex: 1 0 auto; }
+      .route-panel { grid-template-columns: 1fr; }
+      .panel-copy { padding: 29px 25px 31px; }
+      .panel-copy h3 { font-size: 3.2rem; }
+      .panel-image { min-height: 315px; order: -1; }
+      .panel-highlights { gap: 14px; }
+      .offer-layout { grid-template-columns: 1fr; }
+      .inclusion-grid { gap: 0 15px; }
+      .price-card { position: static; }
+      .price-value strong { font-size: 4.5rem; }
+      .faq-layout { grid-template-columns: 1fr; gap: 30px; }
+      .faq-intro .section-title { font-size: clamp(2.8rem, 10vw, 4rem); }
+      .contact-card { grid-template-columns: 1fr; border-radius: 22px; }
+      .contact-copy { padding: 32px 26px; }
+      .contact-copy h2 { font-size: 3.3rem; }
+      .inquiry-form { padding: 26px; }
+      .footer-inner { flex-wrap: wrap; }
+      .footer-note { order: 3; width: 100%; text-align: left; }
+    }
+    @media (max-width: 430px) {
+      .container { width: calc(100% - 28px); }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-name { font-size: .82rem; }
+      .brand-line { font-size: .62rem; }
+      .hero-title { font-size: clamp(3.05rem, 14.3vw, 4rem); }
+      .hero-actions { gap: 9px; }
+      .hero-actions .button { min-height: 48px; padding-inline: 15px; font-size: .82rem; }
+      .hero-visual { min-height: 111vw; }
+      .destination-grid { grid-template-columns: 1fr 1fr; }
+      .destination-card { min-height: 330px; }
+      .destination-body h3 { font-size: 1.5rem; }
+      .destination-body p { min-height: 70px; font-size: .72rem; }
+      .destination-body .text-link { font-size: .7rem; }
+      .story-points { grid-template-columns: 1fr; }
+      .inclusion-grid { grid-template-columns: 1fr; }
+      .inclusion-item { padding-block: 13px; }
+      .panel-highlights { grid-template-columns: 1fr; }
+      .inquiry-form { grid-template-columns: 1fr; }
+      .field--wide, .form-bottom, .form-status { grid-column: auto; }
+      .form-bottom { align-items: flex-start; flex-direction: column; }
+      .footer-inner { align-items: flex-start; }
+      .back-top { margin-left: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Los Moggers, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 20.5 28 8l-9.2 10.1 3.2 9.4-5.8-6.1-7.5 2.1 4.2-5.5L4 20.5Z" fill="currentColor"/><path d="m4 20.5 8.9-2.5 5.9.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </span>
+        <span><span class="brand-name">LOS MOGGERS</span><span class="brand-line">Viajes que se viven</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#experiencia">La experiencia</a>
+        <a href="#ruta">La ruta</a>
+        <a href="#incluye">Qué incluye</a>
+        <a href="#faq">Preguntas</a>
+        <a class="nav-cta" href="#consulta">Planear mi viaje <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Una ruta internacional · 16 días</p>
+          <h1 class="hero-title" id="hero-title"><span>Cuatro destinos.</span><span><em>Una gran</em> historia.</span></h1>
+          <p>De la energía de Brasil al silencio del Himalaya: recorre Brasil, Moldavia, Turquía y Nepal en una aventura para descubrir el mundo de otra manera.</p>
+          <div class="hero-actions">
+            <a class="button" href="#ruta">Explorar la ruta <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button button--light" href="#incluye">Ver qué incluye</a>
+          </div>
+          <div class="hero-signature">
+            <svg viewBox="0 0 60 24" fill="none" aria-hidden="true"><path d="M2 19c13-2 17-11 30-10 8 1 12 7 26 1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3 5"/><path d="m44 4 9 6-10 3 2-4-1-5Z" fill="currentColor"/></svg>
+            <span>Una experiencia que cruza culturas y paisajes</span>
+          </div>
+          <div class="hero-facts" aria-label="Datos de la ruta">
+            <div class="hero-fact"><strong>16</strong><span>días de viaje</span></div>
+            <div class="hero-fact"><strong>4</strong><span>destinos</span></div>
+            <div class="hero-fact"><strong>3.195 €</strong><span>por persona</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo"><img src="assets/cover.jpg" alt="Vista aérea de una playa tropical con palmeras y una lancha azul" fetchpriority="high"></div>
+          <div class="hero-stamp" aria-label="Cuatro días en cada destino"><strong>4×</strong><span>paradas</span></div>
+          <div class="photo-caption">
+            <span class="caption-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5c2.4-1.6 4.4-2.4 6.2-2.4 2.1 0 3.4 1.3 5.5 1.3 1.8 0 3.6-.8 6.3-2.5M4 19.5h15M6 9.5l4.4 1.4 2.1-3.1 2.3 4.1 4.3-1.4"/><circle cx="7" cy="6" r="1"/></svg></span>
+            <span><strong>De la costa al Himalaya</strong><small>Una ruta, cuatro formas de asombrarse</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="route-section" id="ruta" aria-labelledby="route-title">
+      <div class="container">
+        <div class="section-heading-row">
+          <div>
+            <p class="eyebrow">La ruta, de un vistazo</p>
+            <h2 class="section-title" id="route-title">Cuatro paradas.<br><em>Mil maneras de sentir.</em></h2>
+          </div>
+          <p class="heading-aside">Cada destino tiene su propio ritmo: naturaleza inmensa, historia viva, sabores nuevos y paisajes que se quedan contigo.</p>
+        </div>
+        <div class="destination-grid">
+          <article class="destination-card">
+            <img src="assets/brazil.jpg" alt="Vista de Río de Janeiro, su bahía y el Pan de Azúcar" loading="lazy">
+            <span class="destination-top"><i></i> Parada 01 · 4 días</span>
+            <div class="destination-body"><small>Sudamérica</small><h3>Brasil</h3><p>Río, cataratas y el pulso vibrante de la costa.</p><a class="text-link" href="#paradas" data-select="brazil">Descubrir Brasil <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </article>
+          <article class="destination-card">
+            <img src="assets/moldova.jpg" alt="Monasterio de Orheiul Vechi al atardecer, en Moldavia" loading="lazy">
+            <span class="destination-top"><i></i> Parada 02 · 4 días</span>
+            <div class="destination-body"><small>Europa del Este</small><h3>Moldavia</h3><p>Viñedos, monasterios y pueblos llenos de historia.</p><a class="text-link" href="#paradas" data-select="moldova">Descubrir Moldavia <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </article>
+          <article class="destination-card">
+            <img src="assets/turkey.jpg" alt="Panorámica de Estambul, con el Bósforo y la torre Gálata" loading="lazy">
+            <span class="destination-top"><i></i> Parada 03 · 4 días</span>
+            <div class="destination-body"><small>Entre dos continentes</small><h3>Turquía</h3><p>Una mezcla de culturas, hospitalidad y grandes sabores.</p><a class="text-link" href="#paradas" data-select="turkey">Descubrir Turquía <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </article>
+          <article class="destination-card">
+            <img src="assets/nepal.jpg" alt="Templo tradicional de Katmandú frente a las montañas de Nepal" loading="lazy">
+            <span class="destination-top"><i></i> Parada 04 · 4 días</span>
+            <div class="destination-body"><small>Asia del Sur</small><h3>Nepal</h3><p>Templos, senderos y la inmensidad del Himalaya.</p><a class="text-link" href="#paradas" data-select="nepal">Descubrir Nepal <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </article>
+        </div>
+        <p class="route-note"><svg viewBox="0 0 54 28" fill="none" aria-hidden="true"><path d="M2 22c14-1 16-14 30-14 8 0 12 7 20 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3 5"/><path d="m42 5 9 6-10 3 2-4-1-5Z" fill="currentColor"/></svg><span>El recorrido completo suma 16 días, con 4 días de estancia en cada destino.</span></p>
+      </div>
+    </section>
+
+    <section class="story-section" id="experiencia" aria-labelledby="story-title">
+      <div class="container story-layout">
+        <div class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>No somos un viaje.<br><em>Somos una experiencia.</em></blockquote>
+          <div class="quote-footer"><svg viewBox="0 0 60 24" fill="none" aria-hidden="true"><path d="M2 19c13-2 17-11 30-10 8 1 12 7 26 1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3 5"/><path d="m44 4 9 6-10 3 2-4-1-5Z" fill="currentColor"/></svg><span>La filosofía de Los Moggers</span></div>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">Viajar con los sentidos</p>
+          <h2 class="section-title" id="story-title">Un mundo entero<br>en <em>una sola ruta.</em></h2>
+          <p>Hay viajes que se cuentan en kilómetros. Este se cuenta en momentos: el agua turquesa de Brasil, una mesa compartida en Turquía, los caminos tranquilos de Moldavia y el horizonte inmenso de Nepal.</p>
+          <p>La idea es sencilla: acercarte a cada lugar con tiempo para mirar, probar, aprender y disfrutar. Cuatro destinos distintos, unidos por las ganas de descubrir.</p>
+          <ul class="story-points">
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3 8 3.1 3.2L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Culturas y paisajes muy distintos</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3 8 3.1 3.2L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Cuatro días para cada parada</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3 8 3.1 3.2L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Una propuesta pensada de principio a fin</span></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3 8 3.1 3.2L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Espacio para vivir cada lugar a tu manera</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-section" id="paradas" aria-labelledby="details-title">
+      <div class="container">
+        <div class="details-head">
+          <div>
+            <p class="eyebrow">Un poco más de cada lugar</p>
+            <h2 class="section-title" id="details-title">Elige tu próxima<br><em>parada favorita.</em></h2>
+          </div>
+          <div class="route-tabs" role="tablist" aria-label="Destinos de la ruta">
+            <button class="route-tab" type="button" role="tab" id="tab-brazil" aria-selected="true" aria-controls="panel-brazil" data-tab="brazil">Brasil</button>
+            <button class="route-tab" type="button" role="tab" id="tab-moldova" aria-selected="false" aria-controls="panel-moldova" data-tab="moldova" tabindex="-1">Moldavia</button>
+            <button class="route-tab" type="button" role="tab" id="tab-turkey" aria-selected="false" aria-controls="panel-turkey" data-tab="turkey" tabindex="-1">Turquía</button>
+            <button class="route-tab" type="button" role="tab" id="tab-nepal" aria-selected="false" aria-controls="panel-nepal" data-tab="nepal" tabindex="-1">Nepal</button>
+          </div>
+        </div>
+
+        <article class="route-panel" id="panel-brazil" role="tabpanel" aria-labelledby="tab-brazil" data-panel="brazil">
+          <div class="panel-copy"><span class="panel-kicker"><span>01</span> Sudamérica · 4 días</span><h3>Brasil</h3><p>Una parada llena de contrastes: playas y calas, naturaleza inmensa, ciudades históricas y una cultura que se vive al ritmo de la música.</p><div class="panel-highlights"><div><strong>Para descubrir</strong><span>Las cataratas del Iguazú, el Cristo Redentor en Río y ciudades como Ouro Preto o Salvador de Bahía.</span></div><div><strong>Para disfrutar</strong><span>Rutas por la Amazonía, deportes acuáticos, paseos por centros históricos y sabores locales.</span></div></div></div>
+          <div class="panel-image"><img src="assets/brazil.jpg" alt="La bahía de Río de Janeiro rodeada de montañas verdes" loading="lazy"><div class="image-caption"><strong>Río de Janeiro</strong><span>Mar, montaña y ciudad</span></div></div>
+        </article>
+        <article class="route-panel" id="panel-moldova" role="tabpanel" aria-labelledby="tab-moldova" data-panel="moldova" hidden>
+          <div class="panel-copy"><span class="panel-kicker"><span>02</span> Europa del Este · 4 días</span><h3>Moldavia</h3><p>Un destino sereno para pasear entre viñedos, descubrir monasterios y conocer pueblos donde las tradiciones siguen muy presentes.</p><div class="panel-highlights"><div><strong>Para descubrir</strong><span>Orheiul Vechi, la capital Chișinău y las célebres bodegas subterráneas de Cricova.</span></div><div><strong>Para disfrutar</strong><span>Probar vinos locales, recorrer paisajes naturales y visitar pueblos tradicionales.</span></div></div></div>
+          <div class="panel-image"><img src="assets/moldova.jpg" alt="Orheiul Vechi, un monasterio histórico entre los paisajes moldavos" loading="lazy"><div class="image-caption"><strong>Orheiul Vechi</strong><span>Historia entre colinas</span></div></div>
+        </article>
+        <article class="route-panel" id="panel-turkey" role="tabpanel" aria-labelledby="tab-turkey" data-panel="turkey" hidden>
+          <div class="panel-copy"><span class="panel-kicker"><span>03</span> Europa y Asia · 4 días</span><h3>Turquía</h3><p>Una invitación a cruzar culturas y dejarse llevar por la hospitalidad, las conversaciones alrededor del té y una gastronomía para compartir.</p><div class="panel-highlights"><div><strong>Para saborear</strong><span>Kebab, mezze —pequeños platos para compartir— y baklava con frutos secos y miel.</span></div><div><strong>Para conocer</strong><span>Tradiciones como la danza de los derviches y la celebración de Nevruz, que recibe la primavera.</span></div></div></div>
+          <div class="panel-image"><img src="assets/turkey.jpg" alt="Estambul y el estrecho del Bósforo al atardecer" loading="lazy"><div class="image-caption"><strong>Estambul</strong><span>Dos continentes, una ciudad</span></div></div>
+        </article>
+        <article class="route-panel" id="panel-nepal" role="tabpanel" aria-labelledby="tab-nepal" data-panel="nepal" hidden>
+          <div class="panel-copy"><span class="panel-kicker"><span>04</span> Asia del Sur · 4 días</span><h3>Nepal</h3><p>La última parada nos acerca al Himalaya y a una cultura espiritual marcada por los templos, las montañas y la calma de sus paisajes.</p><div class="panel-highlights"><div><strong>Para descubrir</strong><span>Katmandú, la plaza Durbar y templos budistas e hindúes como la estupa de Boudhanath.</span></div><div><strong>Para disfrutar</strong><span>Paseos por senderos, monasterios y vistas memorables de los paisajes montañosos.</span></div></div></div>
+          <div class="panel-image"><img src="assets/nepal.jpg" alt="Templo de madera en Katmandú, con el Himalaya al fondo" loading="lazy"><div class="image-caption"><strong>Katmandú</strong><span>Tradición a los pies del Himalaya</span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="offer-section" id="incluye" aria-labelledby="offer-title">
+      <div class="container offer-layout">
+        <div>
+          <p class="eyebrow">Viaja con todo lo esencial</p>
+          <h2 class="section-title" id="offer-title">Tú disfruta.<br><em>Nosotros cuidamos la ruta.</em></h2>
+          <p class="section-lead">La propuesta reúne los principales servicios para que puedas centrarte en descubrir cada destino.</p>
+          <div class="inclusion-grid">
+            <div class="inclusion-item"><span class="inclusion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 14 18-7-6.7 6.2 1.9 5.8-4.1-3.8-5.2 1.4 2.8-3.2L3 14Z"/></svg></span><span><strong>Vuelos y conexiones</strong><span>Trayectos internacionales entre destinos.</span></span></div>
+            <div class="inclusion-item"><span class="inclusion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01"/></svg></span><span><strong>Alojamiento</strong><span>Estancia en hoteles de calidad.</span></span></div>
+            <div class="inclusion-item"><span class="inclusion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v7a3 3 0 0 0 6 0V4M7 4v16M16 4v16m0-16c2.2 2 3 4.7 3 7h-3"/></svg></span><span><strong>Comidas</strong><span>Comidas durante el viaje.</span></span></div>
+            <div class="inclusion-item"><span class="inclusion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V9l2-3h10l4 4h2v6h-2M3 16h2m12 0h2M7 16h7M5 9h10M15 6v4h4"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg></span><span><strong>Transporte local</strong><span>Desplazamientos dentro de cada país.</span></span></div>
+            <div class="inclusion-item"><span class="inclusion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 16l2-5 4-2 4 2 2 5M8 11l-2-2m10 2 2-2M12 9V5m0 0-2 2m2-2 2 2"/></svg></span><span><strong>Actividades y visitas</strong><span>Experiencias para conocer los destinos.</span></span></div>
+            <div class="inclusion-item"><span class="inclusion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span><strong>Seguro de viaje</strong><span>Incluido en la propuesta de ruta.</span></span></div>
+          </div>
+        </div>
+        <aside class="price-card" aria-label="Precio de la ruta">
+          <p class="eyebrow">La gran ruta · 16 días</p>
+          <h3>Cuatro destinos que recordarás siempre.</h3>
+          <div class="price-value"><strong>3.195 €</strong><span>por persona</span></div>
+          <div class="price-meta"><span>4 países</span><span>4 días por destino</span><span>Vuelos incluidos</span></div>
+          <a class="button" href="#consulta">Consultar disponibilidad <span aria-hidden="true">↗</span></a>
+          <p class="price-note">Precio orientativo. Puede variar según las fechas y la disponibilidad.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">Antes de hacer las maletas</p>
+          <h2 class="section-title" id="faq-title">Las dudas<br><em>más comunes.</em></h2>
+          <p>Un poco de información para empezar a imaginar el viaje.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>¿Cuánto dura la ruta completa?</summary><p>La propuesta tiene una duración total de 16 días, con 4 días de estancia en cada destino: Brasil, Moldavia, Turquía y Nepal.</p></details>
+          <details><summary>¿Qué está incluido en el precio?</summary><p>La presentación incluye vuelos internacionales y conexiones, hoteles, comidas durante el viaje, transporte dentro de cada país, actividades y visitas turísticas, y seguro de viaje.</p></details>
+          <details><summary>¿El precio es definitivo?</summary><p>Los 3.195 € por persona son un presupuesto orientativo. El importe final puede cambiar según las fechas elegidas y la disponibilidad.</p></details>
+          <details><summary>¿Qué documentación necesito?</summary><p>Los requisitos dependen de tu nacionalidad, las escalas y las fechas del viaje. Antes de reservar, confirma la información vigente con las fuentes oficiales de cada país.</p></details>
+          <details><summary>¿Puedo consultar una fecha concreta?</summary><p>Sí. Prepara una consulta con tu destino de interés, fechas aproximadas y número de viajeros usando el formulario de esta página.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="consulta" aria-labelledby="contact-title">
+      <div class="container contact-card">
+        <div class="contact-copy">
+          <p class="eyebrow">El siguiente paso</p>
+          <h2 id="contact-title">¿Y si este fuera tu próximo gran viaje?</h2>
+          <p>Cuéntanos qué parada te llama y cuándo te gustaría viajar. Prepara tu consulta en un momento.</p>
+          <div class="contact-plane"><svg viewBox="0 0 60 24" fill="none" aria-hidden="true"><path d="M2 19c13-2 17-11 30-10 8 1 12 7 26 1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3 5"/><path d="m44 4 9 6-10 3 2-4-1-5Z" fill="currentColor"/></svg><span>La aventura empieza con una idea</span></div>
+        </div>
+        <form class="inquiry-form" id="inquiry-form">
+          <div class="field field--wide"><label for="destination">¿Qué destino te interesa?</label><select id="destination" name="destination"><option value="La ruta completa de 16 días">La ruta completa · 16 días</option><option value="Brasil">Brasil</option><option value="Moldavia">Moldavia</option><option value="Turquía">Turquía</option><option value="Nepal">Nepal</option></select></div>
+          <div class="field"><label for="travel-date">Fecha aproximada</label><input id="travel-date" name="travel-date" type="month"></div>
+          <div class="field"><label for="travelers">Número de viajeros</label><select id="travelers" name="travelers"><option>1 persona</option><option selected>2 personas</option><option>3 personas</option><option>4 personas</option><option>5 o más personas</option></select></div>
+          <div class="form-bottom"><button class="button" type="submit">Copiar mi consulta <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="form-hint">Prepara un mensaje para que puedas pegarlo donde prefieras.</span></div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#inicio" aria-label="Los Moggers, volver al inicio"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 20.5 28 8l-9.2 10.1 3.2 9.4-5.8-6.1-7.5 2.1 4.2-5.5L4 20.5Z" fill="currentColor"/></svg></span><span class="brand-name">LOS MOGGERS</span></a>
+      <p class="footer-note">No somos un viaje, somos una experiencia.</p>
+      <a class="back-top" href="#inicio">Volver arriba <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const siteNav = document.querySelector('#site-nav');
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      siteNav.classList.toggle('is-open', open);
+    });
+    siteNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        siteNav.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menú');
+      }
+    });
+
+    const tabs = Array.from(document.querySelectorAll('[data-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-panel]'));
+    function selectDestination(name, moveFocus = false) {
+      tabs.forEach((tab) => {
+        const selected = tab.dataset.tab === name;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && moveFocus) tab.focus();
+      });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== name; });
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectDestination(tab.dataset.tab));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        selectDestination(tabs[next].dataset.tab, true);
+      });
+    });
+    document.querySelectorAll('[data-select]').forEach((link) => {
+      link.addEventListener('click', () => selectDestination(link.dataset.select));
+    });
+
+    const inquiryForm = document.querySelector('#inquiry-form');
+    const formStatus = document.querySelector('#form-status');
+    inquiryForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const destination = document.querySelector('#destination').value;
+      const date = document.querySelector('#travel-date').value || 'Aún por decidir';
+      const travelers = document.querySelector('#travelers').value;
+      const message = 'Hola, me interesa la propuesta de viaje de Los Moggers.\nDestino: ' + destination + '.\nFecha aproximada: ' + date + '.\nViajeros: ' + travelers + '.\n¿Podrían darme más información y confirmar disponibilidad?';
+      try {
+        await navigator.clipboard.writeText(message);
+        formStatus.textContent = 'Consulta copiada. Ya puedes pegarla en un correo o mensaje.';
+      } catch (error) {
+        const helper = document.createElement('textarea');
+        helper.value = message;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        const copied = document.execCommand('copy');
+        helper.remove();
+        formStatus.textContent = copied ? 'Consulta copiada. Ya puedes pegarla en un correo o mensaje.' : 'No se pudo copiar automáticamente. Selecciona los datos y vuelve a intentarlo.';
+      }
+    });
+  </script>
+</body>
+</html>
